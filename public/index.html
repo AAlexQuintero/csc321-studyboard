@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172a24">
+  <title>Studyboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-row">
+    <span class="brand"><span class="mark" aria-hidden="true">✓</span> Studyboard</span>
+    <div id="account" hidden><span id="email-display"></span><button id="logout" class="quiet">Sign out</button></div>
+  </div></header>
+  <main class="wrap">
+    <p id="notice" role="status" aria-live="polite">Checking your session…</p>
+    <section id="auth" class="auth" hidden>
+      <div class="intro"><h1>Keep your semester on track.</h1><p>Put your class deadlines and assignments in one place.</p></div>
+      <form id="auth-form" class="panel">
+        <h2 id="auth-title">Sign in</h2>
+        <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label>Password<input name="password" id="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+        <button type="submit" id="auth-submit">Sign in</button>
+        <button type="button" class="quiet" id="auth-switch">Create an account</button>
+      </form>
+    </section>
+    <section id="board" hidden>
+      <div class="heading"><div><h1>Assignments</h1><p>See what’s open and what’s coming up.</p></div><button id="add">+ Add assignment</button></div>
+      <dl class="stats">
+        <div><dt>Open</dt><dd id="open-count">0</dd></div>
+        <div><dt>Completed</dt><dd id="done-count">0</dd></div>
+        <div><dt>Due in 7 days</dt><dd id="soon-count">0</dd></div>
+        <div><dt>Overdue</dt><dd id="late-count">0</dd></div>
+      </dl>
+      <aside class="panel upcoming"><h2>Up next</h2><p id="next-empty"></p><ul id="next-list"></ul></aside>
+      <section class="panel assignments" aria-labelledby="list-title">
+        <div class="heading"><h2 id="list-title">All assignments</h2><button class="quiet" id="export">Export CSV</button></div>
+        <div class="filters">
+          <label>Search<input id="search" type="search" placeholder="Title, course, or notes"></label>
+          <label>Course<select id="course"><option value="">All courses</option></select></label>
+          <label>Status<select id="status"><option value="">Any status</option><option value="open">Open</option><option value="done">Completed</option></select></label>
+          <label>Priority<select id="priority"><option value="">Any priority</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+          <label>Sort by<select id="sort"><option value="due">Earliest due</option><option value="priority">Highest priority</option><option value="new">Recently added</option><option value="title">Title A–Z</option></select></label>
+        </div>
+        <p id="results" role="status"></p>
+        <ul id="task-list" class="task-list"></ul>
+      </section>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="task-form">
+      <h2 id="editor-title">Add assignment</h2>
+      <label>Title<input name="title" maxlength="100" required></label>
+      <label>Course<input name="course" maxlength="40" list="courses" placeholder="e.g. CSC321" required><datalist id="courses"></datalist></label>
+      <div class="form-row">
+        <label>Due date<input name="due" type="date" required></label>
+        <label>Priority<select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label>
+      </div>
+      <label>Notes<textarea name="notes" maxlength="1000" rows="3"></textarea></label>
+      <p id="editor-error" role="alert" hidden></p>
+      <div class="buttons"><button type="button" class="quiet" id="cancel-edit">Cancel</button><button type="submit">Save assignment</button></div>
+    </form>
+  </dialog>
+  <dialog id="remove" aria-labelledby="remove-title">
+    <form id="delete-form">
+      <h2 id="remove-title">Delete assignment?</h2>
+      <p id="remove-detail"></p>
+      <p id="remove-error" role="alert" hidden></p>
+      <div class="buttons"><button type="button" class="quiet" id="cancel-delete" autofocus>Cancel</button><button type="submit" class="danger">Delete</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
